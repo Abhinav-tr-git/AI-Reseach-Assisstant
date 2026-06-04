@@ -1,0 +1,70 @@
+[OK]   langchain_core.retrievers.BaseRetriever
+[OK]   langchain_core.documents.Document
+[OK]   langchain_openai.ChatOpenAI
+[OK]   langchain_chroma.Chroma
+[OK]   langchain_community.document_loaders.PyPDFLoader
+[OK]   langchain_text_splitters.RecursiveCharacterTextSplitter
+[OK]   langgraph.graph.StateGraph
+[OK]   src.ingestion.loader
+[OK]   src.ingestion.splitter
+[OK]   src.retrieval.embedder
+[OK]   src.retrieval.retriever
+[OK]   src.generation.prompts
+[OK]   src.generation.llm
+[OK]   src.agent.classifier
+[OK]   src.workflow.graph
+[FAIL] src.api.main (FastAPI app)
+       ERROR: RuntimeError: Form data requires "python-multipart" to be installed. 
+You can install "python-multipart" with: 
+
+pip install python-multipart
+
+       Traceback (most recent call last):
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\debug_imports.py", line 12, in test_import
+           fn()
+           ~~^^
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\debug_imports.py", line 67, in <lambda>
+           lambda: __import__("src.api.main", fromlist=["app"]))
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\src\api\main.py", line 81, in <module>
+           @app.post("/upload", response_model=UploadResponse, summary="Upload and ingest a PDF")
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\venv\Lib\site-packages\fastapi\routing.py", line 1450, in decorator
+           self.add_api_route(
+           ~~~~~~~~~~~~~~~~~~^
+               path,
+               ^^^^^
+           ...<23 lines>...
+               generate_unique_id_function=generate_unique_id_function,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           )
+           ^
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\venv\Lib\site-packages\fastapi\routing.py", line 1386, in add_api_route
+           route = route_class(
+               self.prefix + path,
+           ...<27 lines>...
+               ),
+           )
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\venv\Lib\site-packages\fastapi\routing.py", line 949, in __init__
+           self.dependant = get_dependant(
+                            ~~~~~~~~~~~~~^
+               path=self.path_format, call=self.endpoint, scope="function"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           )
+           ^
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\venv\Lib\site-packages\fastapi\dependencies\utils.py", line 311, in get_dependant
+           param_details = analyze_param(
+               param_name=param_name,
+           ...<2 lines>...
+               is_path_param=is_path_param,
+           )
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\venv\Lib\site-packages\fastapi\dependencies\utils.py", line 535, in analyze_param
+           ensure_multipart_is_installed()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+         File "C:\Users\abhin\OneDrive\Documents\AI-Reseach-Assisstant\ai_research_assistant\venv\Lib\site-packages\fastapi\dependencies\utils.py", line 120, in ensure_multipart_is_installed
+           raise RuntimeError(multipart_not_installed_error) from None
+       RuntimeError: Form data requires "python-multipart" to be installed. 
+       You can install "python-multipart" with: 
+       
+       pip install python-multipart
+       
